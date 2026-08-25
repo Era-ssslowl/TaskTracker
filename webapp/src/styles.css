@@ -1,0 +1,62 @@
+/*
+ * Оформление делает Ant Design через токены темы (webapp/src/theme.ts).
+ * Здесь — только то, что темой не выражается: раскладка на всю высоту окна
+ * и мелкие правки плотности под «битриксовый» вид.
+ */
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+/* Список проектов и область задачи скроллятся независимо друг от друга. */
+.tt-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Строка дерева должна занимать всю ширину — иначе выделение обрывается по тексту. */
+.tt-tree .ant-tree-node-content-wrapper {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 2px 6px;
+}
+
+.tt-tree .ant-tree-treenode {
+  width: 100%;
+  padding-bottom: 2px;
+}
+
+/* Закрытые задачи гасим, но оставляем читаемыми. */
+.tt-done .tt-title {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+
+.tt-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Заголовок задачи правится по месту — убираем лишний отступ у Typography. */
+.tt-detail-title.ant-typography {
+  margin: 0;
+}
+
+.tt-project-item {
+  cursor: pointer;
+  border-left: 3px solid transparent;
+}
+
+.tt-project-item:hover {
+  background: var(--tt-hover);
+}
+
+.tt-project-item.tt-selected {
+  background: var(--tt-selected);
+  border-left-color: var(--tt-accent);
+}

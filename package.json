@@ -1,0 +1,34 @@
+{
+  "name": "task-tracker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Локальный трекер задач с деревом подзадач и MCP-сервером для Claude Code",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "web": "node src/web/server.ts",
+    "mcp": "node src/mcp/server.ts",
+    "test": "node --test test/rules.test.ts test/dnd.test.ts",
+    "check": "tsc --noEmit && tsc --noEmit -p webapp"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^6.3.2",
+    "@modelcontextprotocol/sdk": "^1.22.0",
+    "antd": "^6.5.3",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "@vitejs/plugin-react": "^6.0.5",
+    "typescript": "^5.9.3",
+    "vite": "^8.2.0"
+  }
+}
